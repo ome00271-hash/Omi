@@ -3,6 +3,6 @@ python-telegram-bot
 
 # Browser automation
 selenium==4.21.0
-
+selenium
 # WebDriver management (auto-downloads matching chromedriver)
 webdriver-manager==4.0.1
