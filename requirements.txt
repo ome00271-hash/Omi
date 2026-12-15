@@ -1,8 +1,8 @@
-# Telegram bot framework
-python-telegram-bot==21.3
+# Telegram Bot Framework
+python-telegram-bot>=21.6,<22
 
-# Browser automation
-selenium==4.21.0
+# Browser Automation
+selenium>=4.25.0,<5
 
-# WebDriver management
-webdriver-manager==4.0.1
+# WebDriver Management (fallback for Replit / local dev)
+webdriver-manager>=4.0.2
