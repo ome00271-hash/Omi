@@ -18,8 +18,8 @@ import config
 def _luhn_sum(number: str) -> int:
     """Return the Luhn sum mod 10 for a numeric string (0 == valid)."""
     digits = [int(d) for d in number]
-    odd_digits = digits[-1::-2]          # not doubled
-    even_digits = digits[-2::-2]         # doubled
+    odd_digits = digits[-1::-2]
+    even_digits = digits[-2::-2]
     total = sum(odd_digits)
     for d in even_digits:
         total += sum(divmod(d * 2, 10))
@@ -38,10 +38,9 @@ def _is_valid_imei(imei: str) -> bool:
 
 def _generate_imei() -> str:
     """Generate a syntactically valid 15-digit IMEI with Luhn check digit."""
-    # Google-allocated TAC range (UK BABT "35" prefix)
     tac = "35" + "".join(random.choices(string.digits, k=6))
     serial = "".join(random.choices(string.digits, k=6))
-    partial = tac + serial                # 14 digits
+    partial = tac + serial
     return partial + _luhn_check_digit(partial)
 
 
@@ -61,13 +60,12 @@ def _generate_device_fingerprint(
     Return a realistic Android build fingerprint.
 
     Format: {brand}/{product}/{device}:{release}/{id}/{incremental}:{type}/{tags}
-    Example: google/husky/husky:15/AP4A.250105.002/12701944:user/release-keys
     """
     slug = model.lower().replace(" ", "_")
     inc = incremental or "".join(random.choices(string.digits, k=8))
     return (
         f"{brand.lower()}/{slug}/{slug}:{android}/"
-        f"{build_id}/{inc}:user/release-keys"   # ✅ release build → user/release-keys
+        f"{build_id}/{inc}:user/release-keys"
     )
 
 
@@ -75,7 +73,7 @@ def _random_chrome_patch() -> str:
     """Return a slightly randomised Chrome version string."""
     major = config.CHROME_MAJOR_VERSION
     minor = 0
-    build = random.randint(6360, 6380)
+    build = random.randint(6770, 6790)
     patch = random.randint(70, 100)
     return f"{major}.{minor}.{build}.{patch}"
 
@@ -91,7 +89,6 @@ class DeviceProfile:
     chrome_version: str
     session_id: str = field(default_factory=lambda: str(uuid.uuid4()))
 
-    # Fixed Pixel 10 Pro hardware identity
     model: str = config.DEVICE_MODEL
     brand: str = config.DEVICE_BRAND
     manufacturer: str = config.DEVICE_MANUFACTURER
@@ -100,7 +97,6 @@ class DeviceProfile:
     build_id: str = config.BUILD_ID
 
     def __post_init__(self) -> None:
-        # Sanity-check generated identifiers
         if not _is_valid_imei(self.imei):
             raise ValueError(f"Generated IMEI is not Luhn-valid: {self.imei}")
 
