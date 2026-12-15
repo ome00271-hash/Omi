@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Credentials & secrets
+.env
+.env.*
+*.pem
+*.key
+bot_token.txt
+session*.json
+cookies*.txt
+
+# Selenium / ChromeDriver
+chromedriver
+chromedriver.exe
+chromium/
+chrome/
+.wdm/
+screenshots/
+*.png
+*.jpg
+
+# Logs
+*.log
+logs/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Replit
+.replit
+replit.nix
+.upm/
